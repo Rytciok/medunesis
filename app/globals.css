@@ -1,0 +1,246 @@
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 45 43% 96%;
+  --foreground: 154 28% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 154 28% 14%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 154 28% 14%;
+  --primary: 0 0% 0%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 142 22% 88%;
+  --secondary-foreground: 152 25% 19%;
+  --muted: 47 26% 91%;
+  --muted-foreground: 150 11% 42%;
+  --accent: 83 33% 84%;
+  --accent-foreground: 140 28% 19%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 44 22% 83%;
+  --input: 44 22% 83%;
+  --ring: 0 0% 0%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+
+.home-map-section {
+  padding-bottom: 520px;
+}
+
+.home-map-shell {
+  position: relative;
+  width: 100%;
+}
+
+.home-map-canvas {
+  border-radius: 16px;
+}
+
+.home-location-button {
+  right: 5%;
+  z-index: 30;
+}
+
+.home-forecast-shell {
+  left: 50%;
+  width: 90%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+.forecast-card {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.forecast-card-content {
+  grid-template-columns: 1fr;
+  min-width: 0;
+}
+
+.forecast-day-selector,
+.forecast-details {
+  min-width: 0;
+}
+
+.forecast-day-list {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+
+.forecast-day-list::-webkit-scrollbar {
+  display: none;
+}
+
+.forecast-day-button {
+  min-width: max-content;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.forecast-day-button > div:last-child {
+  text-align: left;
+}
+
+.forecast-day-label {
+  display: none;
+}
+
+.forecast-day-date {
+  display: block;
+}
+
+.forecast-day-score {
+  font-weight: 400;
+}
+
+.apiary-form-card {
+  border-radius: 16px;
+}
+
+.personalised-copy {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.feedback-section {
+  padding-top: 48px;
+}
+
+@media (max-width: 440px) {
+  .home-map-section {
+    padding-bottom: 56px;
+  }
+
+  .mobile-full-bleed {
+    width: 100dvw;
+    margin-left: calc(50% - 50dvw);
+    margin-right: calc(50% - 50dvw);
+  }
+
+  .home-map-canvas {
+    border-radius: 0;
+  }
+
+  .home-location-button {
+    top: calc(320px - 80px - 16px - 2.5rem);
+    right: 16px;
+    bottom: auto;
+  }
+
+  .home-forecast-shell {
+    left: 0;
+    position: relative;
+    top: auto;
+    margin-top: -80px;
+    transform: none;
+  }
+
+  .forecast-card {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .apiary-form-card {
+    border-radius: 0;
+  }
+
+  .feedback-section {
+    padding-top: 32px;
+  }
+}
+
+@media (min-width: 441px) and (max-width: 800px) {
+  .home-map-section {
+    padding-bottom: 72px;
+  }
+
+  .home-forecast-shell {
+    left: 50%;
+    position: relative;
+    top: auto;
+    width: 90%;
+    margin-top: -80px;
+    transform: translateX(-50%);
+  }
+
+  .home-location-button {
+    top: calc(320px - 80px - 16px - 2.5rem);
+    bottom: auto;
+  }
+
+  .feedback-section {
+    padding-top: 40px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 800px) {
+  .home-location-button {
+    top: calc(330px - 80px - 16px - 2.5rem);
+  }
+}
+
+@media (min-width: 801px) {
+  .forecast-card-content {
+    grid-template-columns: 250px 1fr;
+  }
+
+  .forecast-day-selector {
+    border-right-width: 1px;
+    border-bottom-width: 0;
+  }
+
+  .forecast-day-list {
+    display: grid;
+    gap: 0;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .forecast-day-button {
+    min-width: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .forecast-day-button > div:last-child {
+    text-align: right;
+  }
+
+  .forecast-day-label {
+    display: block;
+  }
+
+  .forecast-day-score {
+    font-weight: 500;
+  }
+}
