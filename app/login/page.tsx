@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { PageShell } from "@/components/layout/page-shell";
 import { OAuthButtons } from "@/components/auth/oauth-buttons";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { signOutAction } from "@/app/actions";
 import { getCurrentUser } from "@/lib/auth/user";
 
 export default async function LoginPage() {
@@ -26,9 +26,7 @@ export default async function LoginPage() {
                   <Button className="w-full">Eiti į mano bitynus</Button>
                 </Link>
               </div>
-              <form action={signOutAction}>
-                <Button type="submit" variant="secondary" className="w-full">Atsijungti</Button>
-              </form>
+              <SignOutButton variant="secondary" className="w-full" />
             </>
           ) : (
             <OAuthButtons nextPath="/hives" />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import posthog from "posthog-js";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -29,7 +30,8 @@ export function FeedbackForm() {
               const response = await fetch("/api/feedback", {
                 method: "POST",
                 headers: {
-                  "Content-Type": "application/json"
+                  "Content-Type": "application/json",
+                  "x-posthog-distinct-id": posthog.get_distinct_id() ?? "",
                 },
                 body: JSON.stringify({
                   email: String(formData.get("email") ?? ""),
@@ -44,6 +46,9 @@ export function FeedbackForm() {
                 throw new Error(data.error || "Nepavyko išsiųsti atsiliepimo.");
               }
 
+              posthog.capture("feedback_submitted", {
+                page_path: `${window.location.pathname}${window.location.search}`,
+              });
               form.reset();
               setSubmitted(true);
             } catch (submissionError) {

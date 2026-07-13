@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { getPostHogClient } from "@/lib/posthog-server";
 
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
@@ -11,9 +12,28 @@ export async function GET(request: Request) {
 
   if (code && process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     const supabase = await createClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (!error) {
+      const user = data.user;
+      if (user) {
+        const posthog = getPostHogClient();
+        posthog.identify({
+          distinctId: user.id,
+          properties: {
+            email: user.email,
+            provider: user.app_metadata?.provider,
+          },
+        });
+        posthog.capture({
+          distinctId: user.id,
+          event: "user_signed_in",
+          properties: {
+            provider: user.app_metadata?.provider,
+          },
+        });
+        await posthog.shutdown();
+      }
       return NextResponse.redirect(new URL(next, requestUrl.origin));
     }
   }

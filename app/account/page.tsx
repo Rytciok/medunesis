@@ -1,9 +1,10 @@
 import { redirect } from "next/navigation";
 import { PageShell } from "@/components/layout/page-shell";
 import { SubscriptionBanner } from "@/components/billing/subscription-banner";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { cancelSubscriptionAction, signOutAction } from "@/app/actions";
+import { cancelSubscriptionAction } from "@/app/actions";
 import { getCurrentUser } from "@/lib/auth/user";
 import { getSubscriptionStatus } from "@/services/billingService";
 
@@ -27,9 +28,9 @@ export default async function AccountPage() {
           <CardContent className="space-y-3 text-sm">
             <p><span className="text-muted-foreground">El. paštas:</span> {user.email}</p>
             <p><span className="text-muted-foreground">Prisijungimo būdas:</span> {user.provider ?? "nežinoma"}</p>
-            <form action={signOutAction} className="pt-2">
-              <Button variant="outline" type="submit">Atsijungti</Button>
-            </form>
+            <div className="pt-2">
+              <SignOutButton variant="outline" />
+            </div>
           </CardContent>
         </Card>
         <Card>
