@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Apple, Facebook } from "lucide-react";
+import posthog from "posthog-js";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
@@ -26,6 +27,8 @@ export function OAuthButtons({ nextPath = "/hives" }: OAuthButtonsProps) {
       setAuthError(authNotConfiguredMessage);
       return;
     }
+
+    posthog.capture("oauth_login_initiated", { provider });
 
     setPendingProvider(provider);
     const supabase = createClient();

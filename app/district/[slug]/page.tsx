@@ -10,15 +10,34 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getMunicipalityBySlug } from "@/lib/data/municipalities";
 import { scoreHoneyFlow } from "@/lib/scoring/honeyFlow";
 import { getWeatherForecast } from "@/services/weatherService";
+import { getCurrentUser } from "@/lib/auth/user";
+import { getPostHogClient } from "@/lib/posthog-server";
 
 export default async function DistrictPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const municipality = getMunicipalityBySlug(slug);
   if (!municipality) notFound();
 
-  const forecast = await getWeatherForecast(municipality);
+  const [forecast, user] = await Promise.all([
+    getWeatherForecast(municipality),
+    getCurrentUser(),
+  ]);
   const conditions = forecast.days.map(scoreHoneyFlow);
   const today = conditions[0];
+
+  if (user) {
+    const posthog = getPostHogClient();
+    posthog.capture({
+      distinctId: user.id,
+      event: "district_viewed",
+      properties: {
+        district_slug: slug,
+        district_name: municipality.name,
+        county: municipality.county,
+      },
+    });
+    await posthog.shutdown();
+  }
 
   return (
     <PageShell className="space-y-8">

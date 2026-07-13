@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, X } from "lucide-react";
+import posthog from "posthog-js";
 import { OAuthButtons } from "@/components/auth/oauth-buttons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -209,11 +210,18 @@ export function HiveForm({ isSignedIn = false }: HiveFormProps) {
     }
 
     if (isSignedIn) {
+      const formData = new FormData(event.currentTarget);
+      posthog.capture("apiary_added", {
+        colony_strength: formData.get("strength"),
+        hive_count: Number(formData.get("hiveCount") ?? 1),
+        honey_super_count: Number(formData.get("honeySupers") ?? 0),
+      });
       saveApiaryDraft(event.currentTarget, selectedAddress);
       router.push("/hives");
       return;
     }
 
+    posthog.capture("apiary_save_prompted_signup");
     setShowSignupPrompt(true);
   };
 

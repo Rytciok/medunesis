@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { getPostHogClient } from "@/lib/posthog-server";
 
 type FeedbackPayload = {
   email?: unknown;
@@ -51,6 +52,17 @@ export async function POST(request: Request) {
     console.error("Failed to save feedback submission", error.message);
     return NextResponse.json({ error: "Nepavyko išsaugoti atsiliepimo. Pabandyk dar kartą." }, { status: 500 });
   }
+
+  const distinctId = request.headers.get("x-posthog-distinct-id") ?? "anonymous";
+  const posthog = getPostHogClient();
+  posthog.capture({
+    distinctId,
+    event: "feedback_saved",
+    properties: {
+      page_path: pagePath,
+    },
+  });
+  await posthog.shutdown();
 
   return NextResponse.json({ ok: true });
 }
