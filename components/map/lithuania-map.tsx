@@ -57,6 +57,12 @@ export function LithuaniaMap({
             tiles: ["https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}@2x.png"],
             tileSize: 256,
             attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
+          },
+          cartoPositronLabels: {
+            type: "raster",
+            tiles: ["https://a.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}@2x.png"],
+            tileSize: 256,
+            attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
           }
         },
         layers: [
@@ -66,7 +72,16 @@ export function LithuaniaMap({
             source: "cartoPositron",
             paint: {
               "raster-brightness-max": 0.9,
-              "raster-contrast": 0.08
+              "raster-contrast": 0.08,
+              "raster-fade-duration": 0
+            }
+          },
+          {
+            id: "carto-positron-labels",
+            type: "raster",
+            source: "cartoPositronLabels",
+            paint: {
+              "raster-fade-duration": 0
             }
           }
         ]
