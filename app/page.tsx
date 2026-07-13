@@ -63,7 +63,7 @@ export default async function LandingPage() {
           </>
         ) : null}
         <div className="relative z-10 mx-auto max-w-3xl space-y-4 text-center">
-          <h1 className="text-4xl font-semibold tracking-normal sm:text-6xl">Medonešis</h1>
+          <h1 className="text-4xl font-semibold tracking-normal sm:text-6xl">Medunešis</h1>
           <p className="text-lg leading-8 text-muted-foreground">
             {HOME_SUBTITLES.mvp}
           </p>
@@ -105,7 +105,7 @@ export default async function LandingPage() {
           <div className="personalised-copy relative z-10 space-y-3 text-center">
             <h2 className="text-3xl font-semibold tracking-normal">Gauk asmenines įžvalgas</h2>
             <p className="mx-auto max-w-2xl text-sm leading-6 text-muted-foreground">
-              Susikurk bityną su tiksliu adresu, avilių skaičiumi, šeimų stiprumu ir medaus korpusais, kad Medonešis
+              Susikurk bityną su tiksliu adresu, avilių skaičiumi, šeimų stiprumu ir medaus korpusais, kad Medunešis
               galėtų pritaikyti įžvalgas pagal tavo vietą ir konkrečią bityno situaciją.
             </p>
           </div>

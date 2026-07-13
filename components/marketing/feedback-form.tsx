@@ -6,51 +6,71 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-type FeedbackEntry = {
-  email: string;
-  comment: string;
-  createdAt: string;
-};
-
 export function FeedbackForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   return (
     <Card className="mx-auto w-full max-w-3xl shadow-none">
       <CardContent className="p-5">
         <form
           className="grid gap-4"
-          onSubmit={(event) => {
+          onSubmit={async (event) => {
             event.preventDefault();
             const formData = new FormData(event.currentTarget);
-            const feedback: FeedbackEntry = {
-              email: String(formData.get("email") ?? ""),
-              comment: String(formData.get("comment") ?? ""),
-              createdAt: new Date().toISOString()
-            };
-            const stored = JSON.parse(window.localStorage.getItem("medonesis-feedback") ?? "[]") as FeedbackEntry[];
-            window.localStorage.setItem("medonesis-feedback", JSON.stringify([...stored, feedback]));
-            event.currentTarget.reset();
-            setSubmitted(true);
+            const form = event.currentTarget;
+
+            setSubmitted(false);
+            setError(null);
+            setIsSubmitting(true);
+
+            try {
+              const response = await fetch("/api/feedback", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                  email: String(formData.get("email") ?? ""),
+                  comment: String(formData.get("comment") ?? ""),
+                  pagePath: `${window.location.pathname}${window.location.search}`
+                })
+              });
+
+              const data = (await response.json()) as { error?: string };
+
+              if (!response.ok) {
+                throw new Error(data.error || "Nepavyko išsiųsti atsiliepimo.");
+              }
+
+              form.reset();
+              setSubmitted(true);
+            } catch (submissionError) {
+              setError(submissionError instanceof Error ? submissionError.message : "Nepavyko išsiųsti atsiliepimo.");
+            } finally {
+              setIsSubmitting(false);
+            }
           }}
         >
           <div className="grid gap-2">
             <label htmlFor="feedback-email" className="text-sm font-medium">
               El. paštas
             </label>
-            <Input id="feedback-email" name="email" type="email" placeholder="tavo@email.lt" required />
+            <Input id="feedback-email" name="email" type="email" placeholder="tavo@email.lt" required disabled={isSubmitting} />
           </div>
           <div className="grid gap-2">
             <label htmlFor="feedback-comment" className="text-sm font-medium">
               Komentaras
             </label>
-            <Textarea id="feedback-comment" name="comment" placeholder="Ką reikėtų patobulinti?" required />
+            <Textarea id="feedback-comment" name="comment" placeholder="Ką reikėtų patobulinti?" required disabled={isSubmitting} />
           </div>
           {submitted ? (
-            <p className="text-sm text-muted-foreground">Ačiū, atsiliepimas išsaugotas MVP peržiūrai.</p>
+            <p className="text-sm text-muted-foreground">Ačiū, atsiliepimas išsaugotas.</p>
           ) : null}
-          <Button type="submit" className="w-full sm:w-fit">
-            Siųsti
+          {error ? <p className="text-sm text-destructive">{error}</p> : null}
+          <Button type="submit" className="w-full sm:w-fit" disabled={isSubmitting}>
+            {isSubmitting ? "Siunčiama..." : "Siųsti"}
           </Button>
         </form>
       </CardContent>

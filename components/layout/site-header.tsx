@@ -28,7 +28,7 @@ export async function SiteHeader() {
           <span className="relative h-10 w-10 shrink-0">
             <Image src="/assets/bee-logo.png" alt="" fill sizes="40px" className="object-contain" aria-hidden="true" />
           </span>
-          <span>Medonešis</span>
+          <span>Medunešis</span>
         </Link>
         {SHOW_ACCOUNT_NAV ? (
           user ? (

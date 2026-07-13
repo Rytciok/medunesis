@@ -71,6 +71,16 @@ create table if not exists public.feedback_reports (
   created_at timestamptz default now()
 );
 
+create table if not exists public.feedback_submissions (
+  id uuid primary key default gen_random_uuid(),
+  email text not null,
+  comment text not null,
+  page_path text,
+  created_at timestamptz default now()
+);
+
+alter table public.feedback_submissions enable row level security;
+
 create table if not exists public.beta_signups (
   id uuid primary key default gen_random_uuid(),
   email text not null,
