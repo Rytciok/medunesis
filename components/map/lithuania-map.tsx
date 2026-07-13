@@ -19,6 +19,8 @@ type LithuaniaMapProps = {
   className?: string;
 };
 
+const THREE_TIMES_ZOOM_DELTA = Math.log2(3);
+
 export function LithuaniaMap({
   selected,
   center,
@@ -31,7 +33,7 @@ export function LithuaniaMap({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const onCenterChangeRef = useRef(onCenterChange);
   const initialCenterRef = useRef(center ?? selected);
-  const initialZoomRef = useRef(center ? 13 : 7);
+  const initialZoomRef = useRef((center ? 13 : 7) - THREE_TIMES_ZOOM_DELTA);
   const selectedCenterRef = useRef(center ?? selected);
   const isSyncingRef = useRef(false);
   const didDragRef = useRef(false);
@@ -52,7 +54,7 @@ export function LithuaniaMap({
         sources: {
           cartoPositron: {
             type: "raster",
-            tiles: ["https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png"],
+            tiles: ["https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}@2x.png"],
             tileSize: 256,
             attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
           }
@@ -61,7 +63,11 @@ export function LithuaniaMap({
           {
             id: "carto-positron",
             type: "raster",
-            source: "cartoPositron"
+            source: "cartoPositron",
+            paint: {
+              "raster-brightness-max": 0.9,
+              "raster-contrast": 0.08
+            }
           }
         ]
       },
